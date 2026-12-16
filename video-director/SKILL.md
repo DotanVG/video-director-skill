@@ -2,7 +2,7 @@
 name: video-director
 description: Direct, edit and deliver professional videos end to end with HyperFrames, as both director (story, hook, script, shot list, music) and editor (beat-synced cuts, punch-ins, kinetic type, sound design, color, loudness, multi-format delivery). Use for trailers, teasers, promos, launch videos, sizzle reels, social cuts, highlight reels, app previews and game trailers (Steam, itch.io, game jams, app stores), for capturing new footage by screen recording or scripted gameplay, for A/B music versions and landscape 16x9 plus vertical 9x16 deliverables, or to review and fix an existing cut, even if the user never says director or HyperFrames.
 license: MIT
-compatibility: Requires Node.js 22+, FFmpeg, Python 3 with numpy (fonttools and brotli for font fitting) and the HyperFrames skills installed through npx hyperframes skills update. Tested with HyperFrames 0.8.114.
+compatibility: Requires Node.js 22+, FFmpeg, Python 3 with numpy (fonttools and brotli for font fitting) and the HyperFrames skills installed separately. Tested with HyperFrames 0.8.114.
 metadata:
   version: "1.2"
   requires: hyperframes, hyperframes-core, hyperframes-animation, hyperframes-keyframes, hyperframes-audio, media-use, hyperframes-cli
@@ -26,7 +26,7 @@ This skill owns the craft and the process (intake, treatment, edit plan, sound, 
 | CLI: init, lint, check, snapshot, render, beats | `/hyperframes-cli` |
 | Named looks (glitch, CRT, light leak) before hand-building | `/hyperframes-registry` |
 
-If any of these skills are missing, run `npx hyperframes skills update` first (or `npx hyperframes skills update <name>` for one skill). Read `/hyperframes` once for its project-state rules, but this skill replaces its intent interview: run the intake below, then write `BRIEF.md` with `workflow: general-video` so HyperFrames tooling resumes cleanly. If the user has a personal style kit skill installed (for example a motion-graphics kit with style blocks and SFX), use its fonts, style blocks and sounds.
+If a required HyperFrames skill is missing, list what is missing and offer `npx hyperframes@0.8.114 skills update` as a separate setup step. Explain that it may download from npm and add, update, or remove HyperFrames skills for detected coding tools. Wait for explicit approval for this setup before running it; a request to work autonomously is not approval. If setup is declined, offer a standalone treatment or edit plan and clearly note which HyperFrames-dependent steps are blocked. If only the optional registry skill is missing, continue without it. Read `/hyperframes` once for its project-state rules, but this skill replaces its intent interview: run the intake below, then write `BRIEF.md` with `workflow: general-video` so HyperFrames tooling resumes cleanly. If the user has a personal style kit skill installed (for example a motion-graphics kit with style blocks and SFX), use its fonts, style blocks and sounds.
 
 ## The process
 
