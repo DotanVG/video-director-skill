@@ -43,7 +43,7 @@ if ($SkipHyperFrames) {
     Write-Output "video-director needs the HyperFrames skills. This runs: npx $hf skills update"
     Write-Output "(may download from npm and install/update/remove HyperFrames skills across detected tools)"
     $ans = Read-Host "Continue? [y/N]"
-    if ($ans -match '^(y|yes)
+    if ($ans -match '^(y|yes)$') { $go = $true }
   }
   if ($go) {
     if ($NoTelemetry) {
@@ -64,24 +64,4 @@ foreach ($t in "ffmpeg", "node", "python") {
 }
 Write-Output "optional Python packages: python -m pip install --user numpy fonttools brotli"
 Write-Output "To opt out in your own shell, set HYPERFRAMES_NO_TELEMETRY=1 or DO_NOT_TRACK=1."
-Write-Output "done. Restart Claude Code so the skill loads."
-) { $go = $true }
-  }
-  if ($go) {
-    npx --yes $hf skills update
-    if ($LASTEXITCODE -ne 0) { Write-Output "warning: could not update HyperFrames skills (run: npx $hf skills update)" }
-  } else {
-    Write-Output "skipped. Install them later with: npx $hf skills update"
-  }
-}
-
-Write-Output "checking tools..."
-foreach ($t in "ffmpeg", "node", "python") {
-  if (Get-Command $t -ErrorAction SilentlyContinue) { Write-Output "  $t ok" } else { Write-Output "  missing $t" }
-}
-Write-Output "optional Python packages: python -m pip install --user numpy fonttools brotli"
-if (-not $NoTelemetry) {
-  Write-Output "note: HyperFrames sends anonymous usage telemetry by default. Turn it off with"
-  Write-Output "      npx $hf telemetry disable   (or set HYPERFRAMES_NO_TELEMETRY=1 or DO_NOT_TRACK=1)"
-}
 Write-Output "done. Restart Claude Code so the skill loads."
