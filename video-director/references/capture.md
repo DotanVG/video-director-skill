@@ -19,7 +19,7 @@ Use this when the user has no footage, too little, or the wrong moments, and agr
 | Browser game or web app | Playwright drives a real Chrome window; ffmpeg records the screen region (sharpest), or Playwright `recordVideo` (simplest, lower quality) |
 | Native desktop game | Engine recorder (exact frames) or OBS / ffmpeg screen capture |
 | Mobile app or game | Device screen recording, simulator / emulator recording, or browser mobile emulation for web builds |
-| Website tour / SaaS | Playwright with scripted scrolls, clicks and a visible cursor if wanted; or `npx hyperframes capture` for site visuals |
+| Website tour / SaaS | Playwright with scripted scrolls, clicks and a visible cursor if wanted; or `node hyperframes-local.mjs capture` for site visuals |
 | The user plays | Give them a shot list and recording settings; they record with OBS / built-in recorder |
 
 ## 2. Screen capture with ffmpeg

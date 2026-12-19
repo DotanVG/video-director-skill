@@ -22,9 +22,9 @@ Scripts used in this phase:
 
 ## 1. The QA loop
 
-1. `node build.mjs` then `npx hyperframes lint` (fast) after every structural change.
-2. `npx hyperframes check` (lint + runtime + layout + motion + contrast). A lint error disables the layout and contrast audits, so clear errors first.
-3. `npx hyperframes snapshot . --no-end --describe false -o snapshots/<pass> --at <times>` with times at every scene midpoint and every proof moment (each slam landed, each punch-in, end card built). Snapshot each aspect (copy that aspect's version root to `index.html` first).
+1. `node build.mjs` then `node hyperframes-local.mjs lint` (fast) after every structural change.
+2. `node hyperframes-local.mjs check` (lint + runtime + layout + motion + contrast). A lint error disables the layout and contrast audits, so clear errors first.
+3. `node hyperframes-local.mjs snapshot . --no-end --describe false -o snapshots/<pass> --at <times>` with times at every scene midpoint and every proof moment (each slam landed, each punch-in, end card built). Snapshot each aspect (copy that aspect's version root to `index.html` first).
 4. Read the contact sheets yourself. Look for: text overlapping text or UI, text cropped, subject out of frame, effects visible when they should not be, wrong colors, empty frames.
 5. Fix in the generator, rebuild, re-snapshot. Then render one version and make a 1 fps contact sheet of the actual MP4 (renders can differ from snapshots).
 

@@ -1,7 +1,7 @@
 // Example edit built with kit.mjs: an 18 s (9 bars at 120 BPM) trailer in 16:9 and 9:16, two music versions.
 // Copy kit.mjs and this file into a HyperFrames project, rename this to build.mjs, replace the
 // placeholders (assets, copy, ranges, focus points) with real values from your contact sheets, then:
-//   node build.mjs && npx hyperframes check
+//   node build.mjs && node hyperframes-local.mjs check
 //
 // Expected assets (replace with yours):
 //   fonts/Display.woff2, fonts/Body-400.woff2, fonts/Body-700.woff2
