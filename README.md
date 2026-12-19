@@ -70,14 +70,14 @@ One picture edit is generated from data: a sub-composition per scene per aspect,
 
 ## 🤔 Why a separate skill (and not one giant HyperFrames skill)
 
-- **HyperFrames skills are maintained upstream** and refreshed with `npx hyperframes skills update`. Copying their contents into one mega-skill would go stale the day they ship a fix.
+- **HyperFrames skills are maintained upstream** and refreshed only by an approved `npx hyperframes@0.8.114 skills update`. Copying their contents into one mega-skill would go stale the day they ship a fix.
 - **Skills work best focused and composable.** This skill owns the craft and the process (direction, editing, sound, look, QA, delivery). It loads `/hyperframes-core`, `/hyperframes-keyframes`, `/hyperframes-audio`, `/media-use` and friends when it needs the technical contract, the same way a director works with a camera team.
 - **Progressive disclosure keeps context small.** `SKILL.md` is a short process map; each phase reads only its reference file (intake, director, game trailers, capture, editing, type, look, formats, sound, platforms, QA).
 - **Deterministic work lives in scripts**, not in prose: beat grids, font fitting, mix simulation, mastering, contact sheets, GIFs and share copies.
 
 ## 🚀 Install
 
-**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code), Node.js 22+, [FFmpeg](https://ffmpeg.org), Python 3 (with `numpy`; `fonttools` + `brotli` for font fitting). HyperFrames runs through `npx`, no global install needed.
+**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code), Node.js 22+, [FFmpeg](https://ffmpeg.org), Python 3 (with `numpy`; `fonttools` + `brotli` for font fitting). Video work uses the project-local HyperFrames 0.8.114 package. Setup may download packages from npm or update upstream skills; both require explicit approval.
 
 ```bash
 git clone --depth 1 https://github.com/DotanVG/video-director-skill.git
@@ -91,7 +91,7 @@ The installer:
 
 1. Copies `video-director/` into `~/.claude/skills/`. If a copy already exists, it moves it to `~/.claude/skill-backups/` first instead of deleting it.
 2. Asks before running `npx hyperframes@0.8.114 skills update`, which installs the HyperFrames skills this skill builds on. HyperFrames is pinned to the version this skill was tested with.
-3. Checks your tools, then tells you how to turn off HyperFrames telemetry. Restart Claude Code afterwards.
+3. Skips upstream setup when declined or unattended without `--yes` / `-Yes`. It checks your local tools; restart Claude Code afterwards.
 
 | Option (`install.sh` / `install.ps1`) | Effect |
 | --- | --- |
@@ -107,11 +107,11 @@ Prefer manual? Copy the `video-director` folder into `~/.claude/skills/` and run
 
 ## 🔒 What it runs on your machine
 
-- **Local tools only:** FFmpeg, Node.js (HyperFrames through `npx`) and the Python helper scripts in `video-director/scripts/`. Renders happen on your machine.
+- **Local tools only:** FFmpeg, Node.js (the installed project-local HyperFrames CLI) and the Python helper scripts in `video-director/scripts/`. Renders happen on your machine.
 - **No cloud by default:** the skill tells Claude never to use HeyGen cloud rendering, publishing, paid text-to-speech, or anything that uploads your files or spends credits without your explicit approval. Your files stay local unless you approve publishing.
 - **Screen recording and dev servers:** only when you agree to capture new footage. Claude Code's normal permission prompts still apply to every command.
 - **HyperFrames skills:** `skills update` installs or updates the HyperFrames skills for the AI coding tools it detects, and removes HyperFrames skills that are no longer published. Use `--skip-hyperframes` to manage them yourself.
-- **Telemetry:** HyperFrames sends anonymous usage telemetry by default. Turn it off with `npx hyperframes telemetry disable`, `HYPERFRAMES_NO_TELEMETRY=1` or `DO_NOT_TRACK=1`, or install with `--no-telemetry`. This skill itself collects nothing.
+- **Telemetry:** HyperFrames sends anonymous usage telemetry by default. The project launcher disables telemetry for its child process. To persist that setting during an approved upstream setup, use `--no-telemetry`. If you skip setup, the installer does not run HyperFrames or change its telemetry setting. This skill itself collects nothing.
 
 Found a security problem? See [SECURITY.md](SECURITY.md).
 
@@ -206,7 +206,7 @@ video-director/
 
 ## 🧪 Verified
 
-- The edit generator template builds, passes `npx hyperframes check` (0 errors, contrast checks pass) and renders in 16:9 and 9:16.
+- The edit generator template builds, passed the HyperFrames `check` command (0 errors, contrast checks pass) and renders in 16:9 and 9:16.
 - `beat_grid.py` matched a hand analysis exactly (120 BPM, downbeat at 14.000 s) and flags ambient tracks without a pulse.
 - `simmix.py` predicted a render's loudness within 0.1 LU.
 - The example trailer: six files (three music versions x two aspects), 30.0 s, 900 frames, -14.0 LUFS, music switch measured within 10 ms of the cut.

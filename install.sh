@@ -5,7 +5,7 @@
 #   --project            install into ./.claude/skills instead of ~/.claude/skills
 #   --skip-hyperframes   do not install or update the HyperFrames skills (do it yourself later)
 #   --latest             use the latest HyperFrames instead of the tested, pinned version
-#   --no-telemetry       turn off HyperFrames' anonymous usage telemetry (persists in ~/.hyperframes)
+#   --no-telemetry       persist telemetry opt-out during approved HyperFrames setup
 #   -y, --yes            do not ask before installing the HyperFrames skills
 #
 # What it changes on your machine:
@@ -13,7 +13,7 @@
 #     ~/.claude/skill-backups/ first (outside the skills folder, so it does not load twice)
 #   - unless --skip-hyperframes: runs "npx hyperframes@<version> skills update", which installs or
 #     updates the HyperFrames skills for the AI coding tools it detects and removes HyperFrames
-#     skills that are no longer published. Nothing else is installed.
+#     skills that are no longer published. Unattended setup requires --yes.
 set -euo pipefail
 HF_VERSION="0.8.114"   # tested with this HyperFrames release
 
@@ -44,21 +44,23 @@ echo "installed: $dest/video-director"
 
 if [ "$no_tel" = 1 ]; then
   export HYPERFRAMES_NO_TELEMETRY=1
-  npx --yes "$hf" telemetry disable >/dev/null 2>&1 && echo "HyperFrames telemetry: disabled" \
-    || echo "warning: could not disable telemetry (set HYPERFRAMES_NO_TELEMETRY=1 in your shell)"
 fi
 
 if [ "$skip_hf" = 1 ]; then
   echo "skipped HyperFrames skills. Install them later with: npx $hf skills update"
 else
-  go=1
+  go=$yes
   if [ "$yes" = 0 ] && [ -t 0 ]; then
     echo "video-director needs the HyperFrames skills. This runs: npx $hf skills update"
-    echo "(installs/updates HyperFrames skills for the AI tools it detects, removes unpublished ones)"
-    read -r -p "Continue? [Y/n] " ans
-    case "$ans" in [nN]*) go=0 ;; esac
+    echo "(may download from npm and install/update/remove HyperFrames skills across detected tools)"
+    read -r -p "Continue? [y/N] " ans || ans=""
+    case "$ans" in [yY]|[yY][eE][sS]) go=1 ;; esac
   fi
   if [ "$go" = 1 ]; then
+    if [ "$no_tel" = 1 ]; then
+      npx --yes "$hf" telemetry disable >/dev/null 2>&1 && echo "HyperFrames telemetry: disabled" \
+        || echo "warning: could not persist telemetry opt-out (set HYPERFRAMES_NO_TELEMETRY=1 in your shell)"
+    fi
     npx --yes "$hf" skills update || echo "warning: could not update HyperFrames skills (run: npx $hf skills update)"
   else
     echo "skipped. Install them later with: npx $hf skills update"
@@ -78,8 +80,5 @@ if [ -n "$py" ]; then
 else
   echo "  missing Python 3 (needed for the helper scripts)"
 fi
-if [ "$no_tel" = 0 ]; then
-  echo "note: HyperFrames sends anonymous usage telemetry by default. Turn it off with"
-  echo "      npx $hf telemetry disable   (or set HYPERFRAMES_NO_TELEMETRY=1 or DO_NOT_TRACK=1)"
-fi
+echo "To opt out in your own shell, set HYPERFRAMES_NO_TELEMETRY=1 or DO_NOT_TRACK=1."
 echo "done. Restart Claude Code so the skill loads."

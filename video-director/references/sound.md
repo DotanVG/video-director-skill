@@ -34,7 +34,7 @@ python scripts/beat_grid.py track.wav --start 14 --end 44
 
 It estimates the beat period by autocorrelating onsets, then folds low-frequency onsets (kick drum) over one bar to find which beat is the downbeat, and prints a bar phase and the file offsets where a downbeat falls. Ambient tracks without a pulse have no grid: place them by phrase (look at the waveform with `scripts/audio_window.py`) and resolve their final phrase on the last frame.
 
-Also run `npx hyperframes beats` on the project if you want the HyperFrames beat map for audio-reactive visuals.
+Also run `node hyperframes-local.mjs beats` on the project if you want the HyperFrames beat map for audio-reactive visuals.
 
 ## 3. Locking the edit to the grid
 

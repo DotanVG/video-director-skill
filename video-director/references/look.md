@@ -14,7 +14,7 @@ Inspect the source first (contact sheet): flat captures and game footage usually
 }
 ```
 
-Discover controls with `npx hyperframes media-treatment --capabilities --json` and `--capability <family> --json`. For UI where exact brand colors matter, prefer no grade and polish with framing and motion. No film grain unless the user asks: it multiplies file size.
+Discover controls with `node hyperframes-local.mjs media-treatment --capabilities --json` and `--capability <family> --json`. For UI where exact brand colors matter, prefer no grade and polish with framing and motion. No film grain unless the user asks: it multiplies file size.
 
 In attributes, write the JSON double-quoted with `&quot;` entities.
 
@@ -29,7 +29,7 @@ In attributes, write the JSON double-quoted with `&quot;` entities.
 | Glow | radial gradient div behind the hero element, scale breathing | end card, logos |
 | Dim | ink-colored div over screens at 0.35-0.45 | to make a stamp line pop |
 | Stamp slab | rotated dark rectangle behind a red line | "NO DOWNLOAD." style messages |
-| Named looks (glitch, CRT, light leak) | search `npx hyperframes catalog --query "<look>" --json` first | stylized pieces |
+| Named looks (glitch, CRT, light leak) | if external registry lookup is approved, search `node hyperframes-local.mjs catalog --query "<look>" --json` first; otherwise use an installed or hand-built look | stylized pieces |
 
 Keep effects tied to beats; one strong accent beats five weak ones.
 
