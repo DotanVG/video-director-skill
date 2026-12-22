@@ -4,4 +4,4 @@ What the owner decided about this project, so nobody asks twice or undoes it. Wh
 
 ## Decisions
 
-- **Keep example media small.** One GIF per format in the README, and no second copy as MP4. (inferred 2026-10-04, PR 2)
+- **Keep example media small.** Light GIFs in the README, no MP4 copies next to them, and no demo media inside the installed skill. (inferred 2026-10-04, PR 2)
